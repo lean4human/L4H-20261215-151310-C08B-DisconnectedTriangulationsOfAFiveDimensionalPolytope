@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d9f3c5932706960518cf528d689515c0bff59cb9e5612b1ee8289e3aa4f71efb",
-      "source": {
-        "revision": "0ed550a977a7d5306ca6930982303a75d2cb0f0f",
-        "path": "README.md",
-        "sha256": "b7c8e47225d3d6e0d2bf036cdd08af604177bee7933ddbf4da96645eb865dacc",
-        "authors": [
-          "Francisco Santos"
-        ],
-        "locator": "Problem 28, Partial and Related Results, five dimensional polytopes",
-        "prior_credit": "The Open Problems Project credits Francisco Santos. His paper on toric Hilbert schemes gives the five dimensional example."
-      },
       "reading": {
         "en": {
           "statement": "There is a full dimensional convex polytope in $\\mathbb{R}^5$ with two triangulations on its vertices that cannot be joined by any finite sequence of bistellar flips.",
@@ -35,7 +23,43 @@
           "title": "翻转图不连通的五维多面体",
           "value": "即使点集只含多面体的顶点，剖分图也可能不连通。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "No restriction to circuits of seven points is imposed. Smaller circuits with nontrivial links are allowed. The question concerns a polytope and imposes no general position condition here.",
+        "correspondence": {
+          "conclusion": "Two full triangulations of the same polytope have no finite path even with both directions allowed.",
+          "correspondence": "Deleting each point of the first part gives maximal circuit faces, all required to have the same link. Joining the two circuit triangulations to that link gives the exchanged subcomplexes. Common faces are restored. Every intermediate complex is a mesh.",
+          "definitions": "The extremality condition makes P the vertex set of its own hull. Meshes cover that hull, contain every vertex and meet face to face.",
+          "hypotheses": "Intersecting hulls of two disjoint parts give an affine dependence. Independence after any one deletion makes it minimal.",
+          "reviewer": "site-review-qTVEcwIaYiXCmVj5TtO49YoNXLE0g5vYaHeE19XIFJc",
+          "scope": "The target is the stated existence claim in dimension five. It makes no claim about the general three dimensional problem or minimal size.",
+          "source_statement": "There is a full dimensional convex polytope in $\\mathbb{R}^5$ with two triangulations on its vertices that cannot be joined by any finite sequence of bistellar flips."
+        },
+        "dependencies": "Real convex hulls, affine span and independence. Santos defines the circuit move in Section 1.1 and proves existence in Theorem 1.",
+        "domains": "Finite vertex sets spanning real five dimensional space. A triangulation includes all its faces.",
+        "evidence": {
+          "audit_sha256": "dffbfe0bcb4063bd383de855d23aa37ae91040ffe4cbbed31913e45b9d69b2f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3d12230f14d29c4c28be3625ad48d1d6216ef7a911e315e2a3ff6ecc477823c4"
+        },
+        "nonvacuity": "A five simplex already meets the geometric side conditions. Santos supplies a polytope with twenty six vertices exhibiting the obstruction.",
+        "preparer": "site-publication-0ed550a977a7d5306ca6930982303a75d2cb0f0f",
+        "reviewer": "site-review-qTVEcwIaYiXCmVj5TtO49YoNXLE0g5vYaHeE19XIFJc",
+        "source_sha256": "b7c8e47225d3d6e0d2bf036cdd08af604177bee7933ddbf4da96645eb865dacc",
+        "target_digest": "d9f3c5932706960518cf528d689515c0bff59cb9e5612b1ee8289e3aa4f71efb"
+      },
+      "source": {
+        "authors": [
+          "Francisco Santos"
+        ],
+        "locator": "Problem 28, Partial and Related Results, five dimensional polytopes",
+        "path": "README.md",
+        "prior_credit": "The Open Problems Project credits Francisco Santos. His paper on toric Hilbert schemes gives the five dimensional example.",
+        "revision": "0ed550a977a7d5306ca6930982303a75d2cb0f0f",
+        "sha256": "b7c8e47225d3d6e0d2bf036cdd08af604177bee7933ddbf4da96645eb865dacc"
+      },
+      "state": "ready",
+      "target_digest": "d9f3c5932706960518cf528d689515c0bff59cb9e5612b1ee8289e3aa4f71efb"
     }
   }
 }
