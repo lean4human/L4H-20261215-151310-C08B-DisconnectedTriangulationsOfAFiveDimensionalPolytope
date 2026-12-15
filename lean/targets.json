@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-151310-C08B-DisconnectedTriangulationsOfAFiveDimensionalPolytope",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d9f3c5932706960518cf528d689515c0bff59cb9e5612b1ee8289e3aa4f71efb",
+      "source": {
+        "revision": "0ed550a977a7d5306ca6930982303a75d2cb0f0f",
+        "path": "README.md",
+        "sha256": "b7c8e47225d3d6e0d2bf036cdd08af604177bee7933ddbf4da96645eb865dacc",
+        "authors": [
+          "Francisco Santos"
+        ],
+        "locator": "Problem 28, Partial and Related Results, five dimensional polytopes",
+        "prior_credit": "The Open Problems Project credits Francisco Santos. His paper on toric Hilbert schemes gives the five dimensional example."
+      },
+      "reading": {
+        "en": {
+          "statement": "There is a full dimensional convex polytope in $\\mathbb{R}^5$ with two triangulations on its vertices that cannot be joined by any finite sequence of bistellar flips.",
+          "title": "A five dimensional polytope with a disconnected flip graph",
+          "value": "This records failure of connectivity even for the vertex set of a convex polytope."
+        },
+        "zh": {
+          "statement": "存在一个满维凸多面体，位于 $\\mathbb{R}^5$ 中。它的顶点集有两种三角剖分，二者无法通过有限次双星翻转互达。",
+          "title": "翻转图不连通的五维多面体",
+          "value": "即使点集只含多面体的顶点，剖分图也可能不连通。"
+        }
+      }
+    }
+  }
 }
