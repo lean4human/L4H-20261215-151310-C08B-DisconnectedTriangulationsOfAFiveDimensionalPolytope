@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "points in $\\R^5$",
+      "id": "space",
+      "lean_fragment": "∃ P : Set (FlipPt 5), P.Finite ∧ affineSpan ℝ P = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "constructing polytopes",
+      "id": "vertices",
+      "lean_fragment": "(∀ p ∈ P, p ∉ convexHull ℝ (P \\ {p}))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not connected via bistellar flips",
+      "id": "disconnected",
+      "lean_fragment": "∃ T U, flipMesh P T ∧ flipMesh P U ∧ ¬ flipPath P (flipMesh P) T U",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0ed550a977a7d5306ca6930982303a75d2cb0f0f",
+  "reading": {
+    "en": {
+      "contribution": "This records failure of connectivity even for the vertex set of a convex polytope.",
+      "credit": "The Open Problems Project credits Francisco Santos. His paper on toric Hilbert schemes gives the five dimensional example.",
+      "motivation": "Extremality rules out any explanation based on discarding interior points.",
+      "statement": "There is a full dimensional convex polytope in $\\mathbb{R}^5$ with two triangulations on its vertices that cannot be joined by any finite sequence of bistellar flips.",
+      "title": "A five dimensional polytope with a disconnected flip graph"
+    },
+    "zh": {
+      "contribution": "即使点集只含多面体的顶点，剖分图也可能不连通。",
+      "credit": "开放问题项目将该结果归功于 Francisco Santos。他在关于环面希尔伯特概形的论文中给出了五维例子。",
+      "motivation": "极点条件排除了舍弃内部点导致不连通的解释。",
+      "statement": "存在一个满维凸多面体，位于 $\\mathbb{R}^5$ 中。它的顶点集有两种三角剖分，二者无法通过有限次双星翻转互达。",
+      "title": "翻转图不连通的五维多面体"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-151310-C08B-DisconnectedTriangulationsOfAFiveDimensionalPolytope",
+  "review_scope": {
+    "boundary_cases": "No restriction to circuits of seven points is imposed. Smaller circuits with nontrivial links are allowed. The question concerns a polytope and imposes no general position condition here.",
+    "correspondence": {
+      "conclusion": "Two full triangulations of the same polytope have no finite path even with both directions allowed.",
+      "correspondence": "Deleting each point of the first part gives maximal circuit faces, all required to have the same link. Joining the two circuit triangulations to that link gives the exchanged subcomplexes. Common faces are restored. Every intermediate complex is a mesh.",
+      "definitions": "The extremality condition makes P the vertex set of its own hull. Meshes cover that hull, contain every vertex and meet face to face.",
+      "hypotheses": "Intersecting hulls of two disjoint parts give an affine dependence. Independence after any one deletion makes it minimal.",
+      "reviewer": "site-review-qTVEcwIaYiXCmVj5TtO49YoNXLE0g5vYaHeE19XIFJc",
+      "scope": "The target is the stated existence claim in dimension five. It makes no claim about the general three dimensional problem or minimal size.",
+      "source_statement": "There is a full dimensional convex polytope in $\\mathbb{R}^5$ with two triangulations on its vertices that cannot be joined by any finite sequence of bistellar flips."
+    },
+    "dependencies": "Real convex hulls, affine span and independence. Santos defines the circuit move in Section 1.1 and proves existence in Theorem 1.",
+    "domains": "Finite vertex sets spanning real five dimensional space. A triangulation includes all its faces.",
+    "nonvacuity": "A five simplex already meets the geometric side conditions. Santos supplies a polytope with twenty six vertices exhibiting the obstruction.",
+    "preparer": "site-publication-0ed550a977a7d5306ca6930982303a75d2cb0f0f",
+    "reviewer": "site-review-qTVEcwIaYiXCmVj5TtO49YoNXLE0g5vYaHeE19XIFJc",
+    "source_sha256": "b7c8e47225d3d6e0d2bf036cdd08af604177bee7933ddbf4da96645eb865dacc",
+    "target_digest": "d9f3c5932706960518cf528d689515c0bff59cb9e5612b1ee8289e3aa4f71efb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francisco Santos"
+    ],
+    "locator": "Problem 28, Partial and Related Results, five dimensional polytopes",
+    "path": "README.md",
+    "prior_credit": "The Open Problems Project credits Francisco Santos. His paper on toric Hilbert schemes gives the five dimensional example.",
+    "revision": "0ed550a977a7d5306ca6930982303a75d2cb0f0f",
+    "sha256": "b7c8e47225d3d6e0d2bf036cdd08af604177bee7933ddbf4da96645eb865dacc"
+  },
+  "source_digest": "b7c8e47225d3d6e0d2bf036cdd08af604177bee7933ddbf4da96645eb865dacc",
+  "sources": {
+    "README.md": {
+      "sha256": "b7c8e47225d3d6e0d2bf036cdd08af604177bee7933ddbf4da96645eb865dacc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Analysis.Convex.Hull\nimport Mathlib.LinearAlgebra.AffineSpace.Independent\nimport Mathlib.Data.Set.Card\n\nabbrev FlipPt (d : ℕ) := Fin d → ℝ\nabbrev FlipComplex (d : ℕ) := Set (Set (FlipPt d))\n\ndef flipIndep {d : ℕ} (S : Set (FlipPt d)) : Prop :=\n  AffineIndependent ℝ (fun p : S => (p : FlipPt d))\n\ndef flipMesh {d : ℕ} (P : Set (FlipPt d)) (T : FlipComplex d) : Prop :=\n  (∀ S ∈ T, S ⊆ P ∧ flipIndep S) ∧\n  (∀ S ∈ T, ∀ R ⊆ S, R ∈ T) ∧\n  (∀ p ∈ P, {p} ∈ T) ∧\n  (∀ x ∈ convexHull ℝ P, ∃ S ∈ T, x ∈ convexHull ℝ S) ∧\n  (∀ S ∈ T, ∀ R ∈ T, convexHull ℝ S ∩ convexHull ℝ R = convexHull ℝ (S ∩ R))\n\ndef flipLink {d : ℕ} (T : FlipComplex d) (S : Set (FlipPt d)) : FlipComplex d :=\n  {R | Disjoint R S ∧ R ∪ S ∈ T}\n\ndef flipPart {d : ℕ} (Z A : Set (FlipPt d)) (L : FlipComplex d) : FlipComplex d :=\n  {F | ∃ S ⊆ Z, ¬ A ⊆ S ∧ ∃ R ∈ L, F = S ∪ R}\n\ndef flipStep {d : ℕ} (P : Set (FlipPt d)) (T U : FlipComplex d) : Prop :=\n  ∃ A B : Set (FlipPt d), ∃ L : FlipComplex d,\n    A.Nonempty ∧ B.Nonempty ∧ Disjoint A B ∧ A ∪ B ⊆ P ∧\n    (convexHull ℝ A ∩ convexHull ℝ B).Nonempty ∧\n    (∀ z ∈ A ∪ B, flipIndep ((A ∪ B) \\ {z})) ∧\n    (∀ z ∈ A, (A ∪ B) \\ {z} ∈ T ∧ flipLink T ((A ∪ B) \\ {z}) = L) ∧\n    U = (T \\ flipPart (A ∪ B) A L) ∪ flipPart (A ∪ B) B L\n\ndef flipPath {d : ℕ} (P : Set (FlipPt d)) (ok : FlipComplex d → Prop)\n    (T U : FlipComplex d) : Prop :=\n  ∃ (m : ℕ) (F : ℕ → FlipComplex d), F 0 = T ∧ F m = U ∧\n    (∀ i ≤ m, ok (F i)) ∧\n    (∀ i < m, flipStep P (F i) (F (i+1)) ∨ flipStep P (F (i+1)) (F i))\n\ndef wishpool_target_prop : Prop :=\n  ∃ P : Set (FlipPt 5), P.Finite ∧ affineSpan ℝ P = ⊤ ∧\n    (∀ p ∈ P, p ∉ convexHull ℝ (P \\ {p})) ∧\n    ∃ T U, flipMesh P T ∧ flipMesh P U ∧ ¬ flipPath P (flipMesh P) T U\n",
+    "state": "preparing",
+    "target_digest": "d9f3c5932706960518cf528d689515c0bff59cb9e5612b1ee8289e3aa4f71efb"
+  },
+  "target_id": "proposition"
+}

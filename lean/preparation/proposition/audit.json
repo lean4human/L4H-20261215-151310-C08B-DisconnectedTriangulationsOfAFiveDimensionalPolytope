@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A five-simplex has one triangulation and cannot witness the claim. Santos moves the two central points of the fifty-point example beyond opposite facets and obtains extreme vertices.",
+      "clause": "space",
+      "conclusion": "The frozen target requires a pair of triangulations disconnected by any finite sequence of flips through triangulations on the fixed vertices.",
+      "definitions": "The vertices are extreme in their convex hull. Triangulations consist of all simplicial faces, and a flip replaces the two circuit triangulations joined to their common link.",
+      "dependencies": "The circuit split is the Radon split from Santos's definition. Matching all common links makes the replacement a valid bistellar flip.",
+      "hypotheses": "The set spans the ambient affine space. Affine minimality of the circuit follows from the hull intersection and independence after deleting any vertex.",
+      "nonvacuity": "The perturbed fifty-point example contains two copies of the four-dimensional configuration at distinct heights. It still spans dimension five and supplies a nontrivial complex.",
+      "quantifiers": "The existential claim selects one finite configuration spanning real five-space and two full triangulations. It excludes every finite bistellar path between them.",
+      "scope_and_credit": "TOPP cites the earlier Santos paper. His later fifty-point convex-position construction establishes this dimension-five claim. Rambau's later countercheck is specific to a twenty-six-point example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A five-simplex has one triangulation and cannot witness the claim. Santos moves the two central points of the fifty-point example beyond opposite facets and obtains extreme vertices.",
+      "clause": "vertices",
+      "conclusion": "The frozen target requires a pair of triangulations disconnected by any finite sequence of flips through triangulations on the fixed vertices.",
+      "definitions": "The vertices are extreme in their convex hull. Triangulations consist of all simplicial faces, and a flip replaces the two circuit triangulations joined to their common link.",
+      "dependencies": "The circuit split is the Radon split from Santos's definition. Matching all common links makes the replacement a valid bistellar flip.",
+      "hypotheses": "The set spans the ambient affine space. Affine minimality of the circuit follows from the hull intersection and independence after deleting any vertex.",
+      "nonvacuity": "The perturbed fifty-point example contains two copies of the four-dimensional configuration at distinct heights. It still spans dimension five and supplies a nontrivial complex.",
+      "quantifiers": "The existential claim selects one finite configuration spanning real five-space and two full triangulations. It excludes every finite bistellar path between them.",
+      "scope_and_credit": "TOPP cites the earlier Santos paper. His later fifty-point convex-position construction establishes this dimension-five claim. Rambau's later countercheck is specific to a twenty-six-point example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A five-simplex has one triangulation and cannot witness the claim. Santos moves the two central points of the fifty-point example beyond opposite facets and obtains extreme vertices.",
+      "clause": "disconnected",
+      "conclusion": "The frozen target requires a pair of triangulations disconnected by any finite sequence of flips through triangulations on the fixed vertices.",
+      "definitions": "The vertices are extreme in their convex hull. Triangulations consist of all simplicial faces, and a flip replaces the two circuit triangulations joined to their common link.",
+      "dependencies": "The circuit split is the Radon split from Santos's definition. Matching all common links makes the replacement a valid bistellar flip.",
+      "hypotheses": "The set spans the ambient affine space. Affine minimality of the circuit follows from the hull intersection and independence after deleting any vertex.",
+      "nonvacuity": "The perturbed fifty-point example contains two copies of the four-dimensional configuration at distinct heights. It still spans dimension five and supplies a nontrivial complex.",
+      "quantifiers": "The existential claim selects one finite configuration spanning real five-space and two full triangulations. It excludes every finite bistellar path between them.",
+      "scope_and_credit": "TOPP cites the earlier Santos paper. His later fifty-point convex-position construction establishes this dimension-five claim. Rambau's later countercheck is specific to a twenty-six-point example.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d12230f14d29c4c28be3625ad48d1d6216ef7a911e315e2a3ff6ecc477823c4",
+  "repository": "lean4human/L4H-20261215-151310-C08B-DisconnectedTriangulationsOfAFiveDimensionalPolytope",
+  "reviewer_operation": "site-review-qTVEcwIaYiXCmVj5TtO49YoNXLE0g5vYaHeE19XIFJc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Santos's Non-connected toric Hilbert schemes gives the needed five-dimensional convex-position example in Section 3 at the proposition for the perturbed fifty-point set. The later Rambau countercheck concerns the original twenty-six-point witness. The distinct fifty-point construction supplies this existential target without needing the disputed witness.",
+  "source_digest": "b7c8e47225d3d6e0d2bf036cdd08af604177bee7933ddbf4da96645eb865dacc",
+  "target_id": "proposition"
+}
